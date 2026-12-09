@@ -42,7 +42,9 @@ for (const status of ["todo", "in-progress", "done"] as const) {
   const [{ n }] = await db
     .select({ n: count() })
     .from(tasks)
-    .where(and(eq(tasks.userId, user.id), eq(tasks.status, status), isNull(tasks.deletedAt)));
+    .where(
+      and(eq(tasks.userId, user.id), eq(tasks.status, status), isNull(tasks.deletedAt)),
+    );
   naiveSummary[status] = Number(n);
 }
 console.log("NAIVE TASK COUNT:", userTasks.length, "QUERY COUNT:", logs.length);

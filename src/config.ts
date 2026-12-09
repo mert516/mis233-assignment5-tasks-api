@@ -27,18 +27,23 @@ const ConfigSchema = z.object({
 export type AppConfig = z.infer<typeof ConfigSchema>;
 
 /** Load and validate environment configuration once at startup. */
-export function loadConfig(env: Record<string, string | undefined> = Deno.env.toObject()): AppConfig {
+export function loadConfig(
+  env: Record<string, string | undefined> = Deno.env.toObject(),
+): AppConfig {
   const cleaned = {
     PORT: env.PORT === "" ? undefined : env.PORT,
     DATABASE_URL: env.DATABASE_URL === "" ? undefined : env.DATABASE_URL,
-    DATABASE_AUTH_TOKEN: env.DATABASE_AUTH_TOKEN === "" ? undefined : env.DATABASE_AUTH_TOKEN,
+    DATABASE_AUTH_TOKEN: env.DATABASE_AUTH_TOKEN === ""
+      ? undefined
+      : env.DATABASE_AUTH_TOKEN,
     JWT_SECRET: env.JWT_SECRET === "" ? undefined : env.JWT_SECRET,
     APP_ENV: env.APP_ENV === "" ? undefined : env.APP_ENV,
     ADMIN_EMAIL: env.ADMIN_EMAIL === "" ? undefined : env.ADMIN_EMAIL,
   };
   const parsed = ConfigSchema.safeParse(cleaned);
   if (!parsed.success) {
-    const details = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
+    const details = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`)
+      .join("; ");
     throw new Error(`Invalid configuration: ${details}`);
   }
   return parsed.data;

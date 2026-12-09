@@ -55,8 +55,8 @@ export async function verifyToken(
 }
 
 /** Middleware that requires a valid `Authorization: Bearer <token>` JWT. */
-export const requireAuth = (overrideSecret?: string): MiddlewareHandler<AppEnv> =>
-  async (c, next) => {
+export const requireAuth =
+  (overrideSecret?: string): MiddlewareHandler<AppEnv> => async (c, next) => {
     const header = c.req.header("authorization") ?? "";
     const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
     const verified = await verifyToken(token, overrideSecret);
@@ -69,8 +69,8 @@ export const requireAuth = (overrideSecret?: string): MiddlewareHandler<AppEnv> 
   };
 
 /** Middleware factory enforcing role-based access control (401 unauthenticated, 403 forbidden). */
-export const requireRole = (...roles: Role[]): MiddlewareHandler<AppEnv> =>
-  async (c, next) => {
+export const requireRole =
+  (...roles: Role[]): MiddlewareHandler<AppEnv> => async (c, next) => {
     const role = c.get("role");
     if (!role) {
       return c.json({ error: "unauthenticated", requestId: c.get("requestId") }, 401);

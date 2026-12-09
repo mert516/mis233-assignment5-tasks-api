@@ -1,5 +1,5 @@
 // Mehmet Mert Kaya - 2024502147
-import { createClient, type Client } from "@libsql/client";
+import { type Client, createClient } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import { migrate as drizzleMigrate } from "drizzle-orm/libsql/migrator";
 import { Pool } from "./pool.ts";

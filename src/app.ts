@@ -829,9 +829,7 @@ export function createApp(database: Db, options: AppOptions = {}) {
   app.get("/docs", (c) => c.html(SWAGGER_HTML));
 
   // Global 404 and error handlers (R5 + Bonus 10).
-  app.notFound((c) =>
-    c.json({ error: "not found", requestId: c.get("requestId") }, 404)
-  );
+  app.notFound((c) => c.json({ error: "not found", requestId: c.get("requestId") }, 404));
 
   app.onError((err, c) => {
     const requestId = c.get("requestId");

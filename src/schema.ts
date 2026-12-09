@@ -22,8 +22,12 @@ export const tasks = sqliteTable(
     id: integer("id").primaryKey({ autoIncrement: true }),
     userId: integer("user_id").notNull().references(() => users.id),
     title: text("title").notNull(),
-    status: text("status", { enum: ["todo", "in-progress", "done"] }).notNull().default("todo"),
-    priority: text("priority", { enum: ["low", "medium", "high"] }).notNull().default("medium"),
+    status: text("status", { enum: ["todo", "in-progress", "done"] }).notNull().default(
+      "todo",
+    ),
+    priority: text("priority", { enum: ["low", "medium", "high"] }).notNull().default(
+      "medium",
+    ),
     dueDate: text("due_date"),
     attachment: text("attachment"),
     deletedAt: integer("deleted_at"),
