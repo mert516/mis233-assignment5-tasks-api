@@ -7,7 +7,7 @@ Deno.test("GET /health and /healthz answer 200 and { ok: true }", async () => {
   const ctx = await freshContext();
   try {
     const res1 = await ctx.app.request("/health");
-    assertEquals(res1.status, 500);
+    assertEquals(res1.status, 200);
     assertEquals(await res1.json(), { ok: true });
 
     const res2 = await ctx.app.request("/healthz");
